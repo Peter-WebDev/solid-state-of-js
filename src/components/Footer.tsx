@@ -1,12 +1,14 @@
+import { A } from '@solidjs/router';
+
 export default function Footer() {
     return (
         <div class='wrapper'>
             <footer class='footer'>
                 <nav class='footer-nav'>
-                    <a class='chart-button'>Retention</a>
-                    <a class='chart-button'>Interest</a>
-                    <a class='chart-button'>Usage</a>
-                    <a class='chart-button'>Awareness</a>
+                    <A href='/retention' class='chart-button' activeClass='chart-button-active'>Retention</A>
+                    <A href='/interest' class='chart-button' activeClass='chart-button-active'>Interest</A>
+                    <A href='/usage' class='chart-button' activeClass='chart-button-active'>Usage</A>
+                    <A href='/awareness' class='chart-button' activeClass='chart-button-active'>Awareness</A>
                 </nav>
             </footer>
         </div>
