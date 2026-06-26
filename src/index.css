@@ -1,22 +1,33 @@
 :root {
   color-scheme: light dark;
+  
+  --light-base: 98%; /* Lightmode: Luminans / Ljushet */ 
+  --dark-base: 20%; /* Darkmode: Luminans / Ljushet */
+  --theme-c: 0.005; /* Chroma / Mättnad */
+  --theme-h: 150; /* Hue / Färgton */
 
-  --color-html: light-dark(oklch(26% 0 0), oklch(95% 0 0));
-  --bg-html: light-dark(oklch(80% 0 270), oklch(26% 0 0));
+  --bg-html: light-dark(oklch(calc(var(--light-base) - 16%) var(--theme-c) var(--theme-h)), oklch(var(--dark-base) var(--theme-c) var(--theme-h)));
+  --color-html: light-dark(oklch(25% var(--theme-c) var(--theme-h)), oklch(95% var(--theme-c) var(--theme-h)));
   
-  --bg-header: light-dark(oklch(89% 0 0), oklch(20% 0 0));
+  --bg-header: light-dark(oklch(calc(var(--light-base) - 5%) var(--theme-c) var(--theme-h)), oklch(calc(var(--dark-base) - 5%) var(--theme-c) var(--theme-h)));
   
-  --bg-btn: light-dark(oklch(90% 0 0), oklch(16% 0 0));
-  --color-btn: light-dark(oklch(26% 0 0), oklch(100% 0 0));
+  --bg-btn: light-dark(oklch(calc(var(--light-base) - 13%) var(--theme-c) var(--theme-h)), oklch(calc(var(--dark-base) - 8%) var(--theme-c) var(--theme-h)));
+  --color-btn: var(--color-html);
   
-  --bg-btn-hover: light-dark(oklch(26% 0 0), oklch(100% 0 0));
-  --color-btn-hover: light-dark(oklch(100% 0 0), oklch(16% 0 0));
+  --bg-btn-hover: light-dark(oklch(calc(var(--light-base) - 10%) var(--theme-c) var(--theme-h)), oklch(calc(var(--dark-base) - 4%) var(--theme-c) var(--theme-h)));
+  --color-btn-hover: var(--color-html);
   
-  --bg-btn-active: light-dark(oklch(80% 0.16 130), oklch(50% 0.16 130));
-  --color-btn-active: light-dark(oklch(26% 0 0), oklch(100% 0 0));
+  --bg-btn-active: light-dark(oklch(calc(var(--light-base) - 23%) var(--theme-c) var(--theme-h)), oklch(calc(var(--dark-base) + 14%) var(--theme-c) var(--theme-h)));
+  --color-btn-active: light-dark(var(--color-html), oklch(100% var(--theme-c) var(--theme-h)));
 
-  --bg-circle: light-dark(oklch(90% 0 0), oklch(26% 0 0));
-  --color-chart-text: light-dark(oklch(26% 0 0), oklch(95% 0 0));
+  --bg-circle: var(--bg-btn);
+  --color-chart-text: var(--color-html);
+  
+  --btn-focus-ring: light-dark(oklch(calc(var(--light-base) - 28%) var(--theme-c) var(--theme-h)), oklch(calc(var(--dark-base) + 21%) var(--theme-c) var(--theme-h)));
+}
+
+:root:has(#theme-toggle:checked) {
+  color-scheme: dark;
 }
 
 * {
@@ -74,13 +85,14 @@ h1 {
   text-decoration: none;
   border: 1px solid var(--bg-btn);
   cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .chart-button:visited {
   color: inherit;
 }
 
-.chart-button:hover {
+.chart-button:not(.chart-button-active):hover {
   color: var(--color-btn-hover);
   background-color: var(--bg-btn-hover);
   border-color: var(--bg-btn-hover);
