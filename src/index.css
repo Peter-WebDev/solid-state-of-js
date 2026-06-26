@@ -1,3 +1,24 @@
+:root {
+  color-scheme: light dark;
+
+  --color-html: light-dark(oklch(26% 0 0), oklch(95% 0 0));
+  --bg-html: light-dark(oklch(80% 0 270), oklch(26% 0 0));
+  
+  --bg-header: light-dark(oklch(89% 0 0), oklch(20% 0 0));
+  
+  --bg-btn: light-dark(oklch(90% 0 0), oklch(16% 0 0));
+  --color-btn: light-dark(oklch(26% 0 0), oklch(100% 0 0));
+  
+  --bg-btn-hover: light-dark(oklch(26% 0 0), oklch(100% 0 0));
+  --color-btn-hover: light-dark(oklch(100% 0 0), oklch(16% 0 0));
+  
+  --bg-btn-active: light-dark(oklch(80% 0.16 130), oklch(50% 0.16 130));
+  --color-btn-active: light-dark(oklch(26% 0 0), oklch(100% 0 0));
+
+  --bg-circle: light-dark(oklch(90% 0 0), oklch(26% 0 0));
+  --color-chart-text: light-dark(oklch(26% 0 0), oklch(95% 0 0));
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -7,11 +28,9 @@ html {
   font-family: system-ui, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
   color-scheme: light dark;
-  color: #eeeeee;
-  background-color: #282828;
-
+  color: var(--color-html);
+  background-color: var(--bg-html);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -29,7 +48,7 @@ h1 {
 }
 
 .header {
-  background-color: #212121;
+  background-color: var(--bg-header);
   text-align: center;
   padding: 1.5em 0;
 }
@@ -48,17 +67,29 @@ h1 {
 .chart-button {
   font-size: 1rem;
   font-weight: 600;
-  background-color: #212121;
+  color: var(--color-btn);
+  background-color: var(--bg-btn);
   padding: 0.8em 2em;
   border-radius: 0.5em;
   text-decoration: none;
-  border: 1px solid #212121;
+  border: 1px solid var(--bg-btn);
   cursor: pointer;
 }
 
+.chart-button:visited {
+  color: inherit;
+}
+
 .chart-button:hover {
-  color: #282828;
-  background-color: #eeeeee;
+  color: var(--color-btn-hover);
+  background-color: var(--bg-btn-hover);
+  border-color: var(--bg-btn-hover);
+}
+
+.chart-button-active {
+  color: var(--color-btn-active);
+  background-color: var(--bg-btn-active);
+  border-color: var(--bg-btn-active);
 }
 
 .chart {
@@ -73,11 +104,11 @@ h1 {
   min-width: max-content;
   justify-content: center;
   align-items: center;
-  padding: 0.5em 0;
+  padding-block: 0.35em;
 }
 
 .chart-header-row {
-  padding-top: 0.5em;
+  padding-block-start: 0;
 }
 
 .chart-data-row {
@@ -112,7 +143,7 @@ h1 {
 
 .chart-circle {
   position: relative;
-  background-color: #282828;
+  background-color: var(--bg-circle);
   height: 50px;
   width: 50px;
   border-radius: 50%;
@@ -121,23 +152,7 @@ h1 {
 }
 
 .chart-text {
-  color: #eeeeee;
-}
-
-@media (prefers-color-scheme: light) {
-  html {
-    color: #282828;
-    background-color: ghostwhite;
-  }
-  .header {
-    background-color: gainsboro;
-  }
-  .chart-button {
-    color: #eeeeee;
-  }
-  .chart-text {
-    color: #212121;
-  }
+  color: var(--color-chart-text);
 }
 
 @media (max-width: 768px) {

@@ -1,9 +1,19 @@
 import { For, createMemo } from 'solid-js';
+import { useParams } from '@solidjs/router';
 import type { Framework } from '../data/index';
 import { frameworks } from '../data/index';
 
+type Category = 'retention' | 'interest' | 'usage' | 'awareness';
+const categories: Category[] = ['retention', 'interest', 'usage', 'awareness'];
 
 export default function ChartGrid() {
+
+    const params = useParams();
+    const category = createMemo<Category>(() =>
+        categories.includes(params.category as Category)
+            ? (params.category as Category)
+            : 'retention'
+    );
 
     const allYears = createMemo(() => {
         const years = new Set<number>();
@@ -69,7 +79,7 @@ export default function ChartGrid() {
                                             "border-color": framework.color
                                     }}
                                 >
-                                        {survey.retention !== null ? `${survey.retention}%` : ""}
+                                        {survey[category()] !== null ? `${survey[category()]}%` : ""}
                                     </div>
                                     ) : null}
                                 </div>
